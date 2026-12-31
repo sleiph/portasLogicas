@@ -1,25 +1,47 @@
 # portasLogicas
-Programa de simulação de portas lógicas, com fórmulas booleanas e valor de fontes variável. Feito em C#, no Unity. `¯\_(ツ)_/¯`
+
+Programa de simulação de portas lógicas, com fórmulas booleanas e valor de fontes variável. Feito em GDScript, no Godot 4.8 (a versão original, em C# no Unity, está na branch `unity`). `¯\_(ツ)_/¯`
 
 ![portasLogicas](/img/capa.png)
 
-Pra usar a última versão do programa, baixe o arquivo `portasLogicas-64-PC.zip`, extraia em uma pasta e, rode o `.exe` (não separe o .exe do resto do conteúdo da pasta, a pasta toda é o programa).
+### Como usar
+Abra a pasta no Godot (`project.godot`) e aperte <kbd>F5</kbd>.
 
-Pra poder editar o programa, você precisa criar um projeto novo no Unity e salvar o conteúdo do repositório (menos o `README.md` e o `portasLogicas-64-PC.zip`)dentro da pasta `Assets`.
-Os sprites são brancos pra poder escolher a cor dentro do Unity.
+- Clique numa fonte (A–H) pra ligar ou desligar.
+- Arraste portas e conectores da barra de baixo pra área de trabalho.
+- Arraste as pontas dos conectores até os pinos.
+- Clique com o botão direito numa porta ou conector pra apagar.
+- A engrenagem abre os botões de sair, mostrar fórmulas, sobre e limpar a área de trabalho (que também desliga as fontes; não tem como desfazer).
+
+### Como está organizado
+| Arquivo | O que faz |
+| --- | --- |
+| `scripts/circuit.gd` | calcula valores e fórmulas |
+| `scripts/main.gd` | arrastar, soltar e regras de posicionamento |
+| `scripts/gate.gd`, `source.gd`, `wire.gd` | porta, fonte e conector |
+| `scripts/menu.gd` | botões do canto |
+| `scenes/main.tscn` | a única cena |
+
+Os sprites são brancos pra poder escolher a cor no código.
+
+Pra rodar os testes:
+
+```bash
+godot --headless -s tests/test_main.gd
+```
 
 ---
 Algumas mudanças que eu quero fazer são:
 - Perpétuos:
-	- diminuir a quantidade de código na função update (melhorar performance).
+	- ~~diminuir a quantidade de código na função update (melhorar performance).~~
 	- acessibilidade.
 	- intuitividade.
 	- Diminuir tamanho do programa.
 - Já deviam ter sido feitas, mas por algum motivo não foram:
-	- botão pra resetar/limpar a área de trabalho.
-	- botão pra excluir portas e conectores.
+	- ~~botão pra resetar/limpar a área de trabalho.~~
+	- ~~botão pra excluir portas e conectores.~~
 	- adicionar a versão do programa no @/ aumentar o tamanho das letras.
-	- não iniciar em tela cheia por padrão.
+	- ~~não iniciar em tela cheia por padrão.~~
 	- mudar o texto do header do programa.
 - Fáceis:
 	- alertas de curto-circuito, ligação de duas entradas, etc...
@@ -32,7 +54,7 @@ Algumas mudanças que eu quero fazer são:
 	- aba de ferramentas ser retráctil.
 	- separar o script de componentes em entradas e saídas?
 	- sons?
-	- trocar os colliders de check de validade de posicionamento por checks mais simples de x e y
+	- ~~trocar os colliders de check de validade de posicionamento por checks mais simples de x e y~~
 - Médias:
 	- conectores mais intuitivos.
 	- tabela de valores
@@ -44,7 +66,7 @@ Algumas mudanças que eu quero fazer são:
 	- controles com o teclado
 	- versão mobile.
 	- layout adaptável.
-	- script mestre pra centralizar as mudanças de valor.
+	- ~~script mestre pra centralizar as mudanças de valor.~~
 	- versão pixelada.
 
 ---
