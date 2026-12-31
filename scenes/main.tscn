@@ -1,0 +1,274 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="main"]
+[ext_resource type="Script" path="res://scripts/background.gd" id="bg"]
+[ext_resource type="Script" path="res://scripts/source.gd" id="source"]
+[ext_resource type="Script" path="res://scripts/gate.gd" id="gate"]
+[ext_resource type="Script" path="res://scripts/wire.gd" id="wire"]
+[ext_resource type="Script" path="res://scripts/menu.gd" id="menu"]
+[ext_resource type="Texture2D" path="res://assets/sprites/config.png" id="config"]
+[ext_resource type="Texture2D" path="res://assets/sprites/fechar.png" id="fechar"]
+[ext_resource type="Texture2D" path="res://assets/sprites/formulas.png" id="formulas"]
+[ext_resource type="Texture2D" path="res://assets/sprites/sobre.png" id="sobre"]
+[ext_resource type="FontFile" path="res://assets/fonts/FiraCode-Regular.ttf" id="font"]
+[ext_resource type="Texture2D" path="res://assets/sprites/limpar.svg" id="limpar"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("main")
+
+[node name="Background" type="Node2D" parent="."]
+script = ExtResource("bg")
+
+[node name="Gates" type="Node2D" parent="."]
+
+[node name="Sources" type="Node2D" parent="."]
+
+[node name="A" type="Node2D" parent="Sources"]
+position = Vector2(64, 80)
+script = ExtResource("source")
+letter = "A"
+
+[node name="B" type="Node2D" parent="Sources"]
+position = Vector2(64, 128)
+script = ExtResource("source")
+letter = "B"
+
+[node name="C" type="Node2D" parent="Sources"]
+position = Vector2(64, 176)
+script = ExtResource("source")
+letter = "C"
+
+[node name="D" type="Node2D" parent="Sources"]
+position = Vector2(64, 224)
+script = ExtResource("source")
+letter = "D"
+
+[node name="E" type="Node2D" parent="Sources"]
+position = Vector2(64, 288)
+script = ExtResource("source")
+letter = "E"
+
+[node name="F" type="Node2D" parent="Sources"]
+position = Vector2(64, 336)
+script = ExtResource("source")
+letter = "F"
+
+[node name="G" type="Node2D" parent="Sources"]
+position = Vector2(64, 384)
+script = ExtResource("source")
+letter = "G"
+
+[node name="H" type="Node2D" parent="Sources"]
+position = Vector2(64, 432)
+script = ExtResource("source")
+letter = "H"
+
+[node name="Wires" type="Node2D" parent="."]
+
+[node name="Toolbar" type="Node2D" parent="."]
+
+[node name="WireTop" type="Node2D" parent="Toolbar"]
+script = ExtResource("wire")
+start = Vector2(48, 544)
+end = Vector2(112, 544)
+
+[node name="WireBottom" type="Node2D" parent="Toolbar"]
+script = ExtResource("wire")
+start = Vector2(48, 608)
+end = Vector2(112, 608)
+
+[node name="NOT" type="Node2D" parent="Toolbar"]
+position = Vector2(96, 576)
+script = ExtResource("gate")
+kind = "NOT"
+
+[node name="AND" type="Node2D" parent="Toolbar"]
+position = Vector2(240, 576)
+script = ExtResource("gate")
+kind = "AND"
+
+[node name="ANDLabel" type="Label" parent="Toolbar"]
+offset_left = 170.0
+offset_top = 519.0
+offset_right = 310.0
+offset_bottom = 537.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+text = "porta AND"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OR" type="Node2D" parent="Toolbar"]
+position = Vector2(400, 576)
+script = ExtResource("gate")
+kind = "OR"
+
+[node name="ORLabel" type="Label" parent="Toolbar"]
+offset_left = 330.0
+offset_top = 519.0
+offset_right = 470.0
+offset_bottom = 537.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+text = "porta OR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="XOR" type="Node2D" parent="Toolbar"]
+position = Vector2(560, 576)
+script = ExtResource("gate")
+kind = "XOR"
+
+[node name="XORLabel" type="Label" parent="Toolbar"]
+offset_left = 490.0
+offset_top = 519.0
+offset_right = 630.0
+offset_bottom = 537.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+text = "porta XOR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NAND" type="Node2D" parent="Toolbar"]
+position = Vector2(720, 576)
+script = ExtResource("gate")
+kind = "NAND"
+
+[node name="NANDLabel" type="Label" parent="Toolbar"]
+offset_left = 650.0
+offset_top = 519.0
+offset_right = 790.0
+offset_bottom = 537.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+text = "porta NAND"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NOR" type="Node2D" parent="Toolbar"]
+position = Vector2(880, 576)
+script = ExtResource("gate")
+kind = "NOR"
+
+[node name="NORLabel" type="Label" parent="Toolbar"]
+offset_left = 810.0
+offset_top = 519.0
+offset_right = 950.0
+offset_bottom = 537.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+text = "porta NOR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="XNOR" type="Node2D" parent="Toolbar"]
+position = Vector2(1040, 576)
+script = ExtResource("gate")
+kind = "XNOR"
+
+[node name="XNORLabel" type="Label" parent="Toolbar"]
+offset_left = 970.0
+offset_top = 519.0
+offset_right = 1110.0
+offset_bottom = 537.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 13
+text = "porta XNOR"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Menu" type="CanvasLayer" parent="."]
+script = ExtResource("menu")
+
+[node name="Config" type="TextureButton" parent="Menu"]
+offset_left = 1113
+offset_top = 18.0
+offset_right = 1141
+offset_bottom = 46.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+texture_normal = ExtResource("config")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Quit" type="TextureButton" parent="Menu"]
+offset_left = 1065.5
+offset_top = 18.0
+offset_right = 1093.5
+offset_bottom = 46.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+visible = false
+texture_normal = ExtResource("fechar")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Formulas" type="TextureButton" parent="Menu"]
+offset_left = 1016.5
+offset_top = 18.0
+offset_right = 1044.5
+offset_bottom = 46.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+visible = false
+toggle_mode = true
+button_pressed = true
+texture_normal = ExtResource("formulas")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="About" type="TextureButton" parent="Menu"]
+offset_left = 968.5
+offset_top = 18.0
+offset_right = 996.5
+offset_bottom = 46.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+visible = false
+toggle_mode = true
+texture_normal = ExtResource("sobre")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Clear" type="TextureButton" parent="Menu"]
+visible = false
+offset_left = 920.5
+offset_top = 18.0
+offset_right = 948.5
+offset_bottom = 46.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("limpar")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="AboutPanel" type="ColorRect" parent="Menu"]
+visible = false
+offset_left = 629.5
+offset_top = 65.0
+offset_right = 999.5
+offset_bottom = 225.0
+color = Color(0.988, 0.761, 0, 1)
+
+[node name="Text" type="Label" parent="Menu/AboutPanel"]
+offset_left = 32.0
+offset_top = 12.0
+offset_right = 338.0
+offset_bottom = 148.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 12
+text = "Programa de simulação de portas lógicas, criado por ricardoAlves. Dúvidas, bugs e xingamentos pra sleiph@gmail.com
+
+Pra contribuir com o projeto acesse github.com/sleiph/portasLogicas"
+horizontal_alignment = 2
+vertical_alignment = 1
+autowrap_mode = 3
